@@ -6,11 +6,12 @@
   <title>PanDev Setda Kab. Semarang — Personal Branding &amp; Portal GAS</title>
   <meta name="author" content="PanDev Setda Kab. Semarang" />
   <meta name="copyright" content="Copyright 2026 PanDev Setda Kab. Semarang. All Rights Reserved." />
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg" />
+  <link rel="apple-touch-icon" href="favicon.jpeg" />
   <style>
     :root {
       --bg: #070b14;
       --surface: rgba(15, 23, 42, 0.72);
-      --surface-solid: #0f172a;
       --card: rgba(30, 41, 59, 0.58);
       --border: rgba(148, 163, 184, 0.22);
       --text: #f8fafc;
@@ -35,7 +36,6 @@
       overflow-x: hidden;
     }
 
-    /* Kanvas Partikel 3D Interaktif */
     #bg3d {
       position: fixed;
       inset: 0;
@@ -45,7 +45,6 @@
       pointer-events: none;
     }
 
-    /* Watermark halus */
     .watermark-layer {
       position: fixed;
       inset: 0;
@@ -55,7 +54,6 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='240'%3E%3Ctext x='15' y='130' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='700' transform='rotate(-26 190 120)'%3EPanDev Setda Kab. Semarang%3C/text%3E%3C/svg%3E");
     }
 
-    /* Navbar */
     nav.navbar {
       position: sticky;
       top: 0;
@@ -81,14 +79,22 @@
       gap: 10px;
       letter-spacing: -0.01em;
     }
-    .nav-logo {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+    .nav-logo-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      box-shadow: 0 0 16px var(--glow);
+    }
+    .nav-logo-fallback {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
-      display: grid;
+      display: none;
       place-items: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
       box-shadow: 0 0 16px var(--glow);
     }
@@ -102,7 +108,6 @@
       border-radius: 999px;
     }
 
-    /* Hero Personal Branding + Kubus 3D */
     header.hero {
       position: relative;
       z-index: 2;
@@ -174,7 +179,6 @@
     }
     .stat-pill strong { color: #ffffff; font-size: 0.95rem; }
 
-    /* Kubus 3D Interaktif */
     .cube-stage {
       display: flex;
       flex-direction: column;
@@ -218,7 +222,6 @@
     .f-bottom { transform: rotateX(-90deg) translateZ(75px); }
     .cube-hint { font-size: 0.76rem; color: var(--muted); margin-top: 22px; }
 
-    /* Search & Filter */
     .controls-wrap {
       max-width: 1140px;
       width: 100%;
@@ -274,7 +277,6 @@
       box-shadow: 0 4px 16px var(--glow);
     }
 
-    /* Grid Kartu 3D Tilt */
     main {
       position: relative;
       z-index: 2;
@@ -346,7 +348,6 @@
       box-shadow: 0 4px 14px var(--glow);
     }
 
-    /* Modal Responsif */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
     .modal-backdrop.open { display: flex; }
     .modal {
@@ -389,7 +390,8 @@
   <nav class="navbar">
     <div class="nav-inner">
       <div class="nav-brand">
-        <span class="nav-logo">PD</span>
+        <img src="favicon.jpeg" alt="PanDev" class="nav-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+        <span class="nav-logo-fallback">PD</span>
         <span>PanDev Setda Kab. Semarang</span>
       </div>
       <span class="nav-badge">GAS &amp; Automation Lab</span>
@@ -459,7 +461,6 @@
     let allApps = [];
     let activeCategory = "Semua";
 
-    // --- 1. ANIMASI PARTIKEL 3D INTERAKTIF (CANVAS) ---
     (function init3DBackground() {
       const canvas = document.getElementById("bg3d");
       const ctx = canvas.getContext("2d");
@@ -526,7 +527,6 @@
       tick();
     })();
 
-    // --- 2. KUBUS 3D INTERAKTIF ---
     (function initCube3D() {
       const cube = document.getElementById("cube3d");
       let rotX = -18, rotY = 25, dragging = false, lastX = 0, lastY = 0;
@@ -551,7 +551,6 @@
       spin();
     })();
 
-    // --- 3. DATA PORTAL & KARTU 3D TILT ---
     async function loadPortalData() {
       try {
         const res = await fetch(GAS_API_URL + "?action=public");
