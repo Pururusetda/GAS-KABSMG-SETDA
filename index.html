@@ -3,56 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Dokumentasi Aplikasi GAS — Bagian Umum Setda</title>
-  <meta name="author" content="Pranata Komputer - Bagian Umum Setda Kabupaten Semarang" />
-  <meta name="copyright" content="Copyright 2026. All Rights Reserved." />
+  <title>PanDev Setda Kab. Semarang — Portal Dokumentasi GAS</title>
+  <meta name="author" content="PanDev Setda Kab. Semarang" />
+  <meta name="copyright" content="Copyright 2026 PanDev Setda Kab. Semarang. All Rights Reserved." />
   <style>
-    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --primary-soft:#eff6ff; --accent:#0f766e; --shadow:0 4px 16px rgba(15,23,42,0.06); --radius:12px; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #64748b;
+      --border: #e2e8f0; --primary: #2563eb; --accent: #0d9488;
+      --shadow: 0 6px 20px rgba(15,23,42,0.06); --radius: 16px;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; user-select: none; min-height: 100vh; display: flex; flex-direction: column; }
-    .watermark-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220'%3E%3Ctext x='20' y='120' fill='%230f172a' font-family='sans-serif' font-size='15' font-weight='700' transform='rotate(-24 180 110)'%3EDOKUMENTASI RESMI - HAK CIPTA DILINDUNGI%3C/text%3E%3C/svg%3E"); }
-    header { position: relative; z-index: 1; background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 40px 20px 36px; text-align: center; }
-    .badge-top { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); padding: 4px 12px; border-radius: 999px; font-size: 12px; margin-bottom: 12px; }
-    header h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 8px; }
-    header p { color: #cbd5e1; max-width: 640px; margin: 0 auto 22px; font-size: 0.95rem; }
-    .controls { max-width: 760px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-    .search-box { flex: 1 1 280px; padding: 11px 16px; border-radius: 10px; border: none; font-size: 0.95rem; outline: none; }
-    .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-    .filter-btn { background: rgba(255,255,255,0.12); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; }
-    .filter-btn.active, .filter-btn:hover { background: #fff; color: #0f172a; font-weight: 600; }
-    main { position: relative; z-index: 1; max-width: 1100px; width: 100%; margin: 30px auto; padding: 0 20px; flex: 1; }
-    .stats-bar { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 0.88rem; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; }
-    .card-top { display: flex; justify-content: space-between; margin-bottom: 10px; }
-    .tag { font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
-    .version { font-size: 0.78rem; color: var(--accent); font-weight: 600; }
-    .card h2 { font-size: 1.12rem; margin-bottom: 8px; }
-    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
-    .btn-open { background: var(--primary); color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      user-select: none; min-height: 100vh; display: flex; flex-direction: column;
+    }
+
+    .watermark-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='240'%3E%3Ctext x='15' y='130' fill='%230f172a' font-family='sans-serif' font-size='14' font-weight='700' transform='rotate(-26 190 120)'%3EPanDev Setda Kab. Semarang%3C/text%3E%3C/svg%3E");
+    }
+
+    nav.navbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 12px 20px;
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; display: flex;
+      justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .nav-brand { font-weight: 800; font-size: 1rem; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+    .nav-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+    .nav-badge { font-size: 0.75rem; font-weight: 600; color: var(--accent); background: #f0fdfa; border: 1px solid #ccfbf1; padding: 4px 10px; border-radius: 999px; }
+
+    header.hero {
+      position: relative; z-index: 1;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #0f766e 100%);
+      color: #fff; padding: 44px 20px 38px; text-align: center;
+    }
+    header.hero h1 { font-size: clamp(1.55rem, 3.5vw, 2.25rem); font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em; }
+    header.hero p { color: #cbd5e1; max-width: 650px; margin: 0 auto 24px; font-size: 0.96rem; }
+
+    .controls { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .search-box {
+      width: 100%; padding: 13px 18px; border-radius: 12px; border: none;
+      font-size: 0.98rem; outline: none; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; justify-content: center; padding-bottom: 4px; }
+    @media (max-width: 640px) { .filter-bar { justify-content: flex-start; } }
+    .filter-btn {
+      background: rgba(255,255,255,0.14); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.22);
+      padding: 7px 15px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; white-space: nowrap; transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: #fff; color: #0f172a; font-weight: 700; }
+
+    main { position: relative; z-index: 1; max-width: 1120px; width: 100%; margin: 28px auto; padding: 0 18px; flex: 1; }
+    .stats-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 0.88rem; color: var(--muted); flex-wrap: wrap; gap: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15,23,42,0.09); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .tag { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #eff6ff; color: var(--primary); }
+    .version { font-size: 0.8rem; color: var(--accent); font-weight: 700; }
+    .card h2 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { font-size: 0.91rem; color: var(--muted); margin-bottom: 16px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); gap: 8px; }
+    .btn-open { background: var(--primary); color: #fff; border: none; padding: 8px 15px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .btn-open:hover { background: #1d4ed8; }
+
+    /* Modal Responsif */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 26px; position: relative; }
+    .modal {
+      background: var(--surface); max-width: 860px; width: 100%; max-height: 90vh;
+      overflow-y: auto; border-radius: 18px; padding: 26px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    }
+    @media (max-width: 640px) {
+      .modal-backdrop { padding: 0; align-items: flex-end; }
+      .modal { max-height: 92vh; border-radius: 18px 18px 0 0; padding: 20px 16px; }
+    }
     .modal-close { position: sticky; top: 0; float: right; background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
-    .modal h3 { font-size: 1.35rem; margin-bottom: 6px; }
+    .modal h3 { font-size: 1.35rem; margin-bottom: 6px; padding-right: 40px; }
     .modal-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
     .modal-section { margin-bottom: 18px; }
-    .modal-section h4 { font-size: 0.95rem; color: var(--primary); margin-bottom: 6px; border-left: 3px solid var(--primary); padding-left: 8px; }
+    .modal-section h4 { font-size: 0.95rem; color: var(--primary); margin-bottom: 8px; border-left: 3px solid var(--primary); padding-left: 9px; }
     .modal-section ul { padding-left: 20px; font-size: 0.92rem; }
-    .pdf-frame { width: 100%; height: 420px; border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; }
+
+    /* Tabs Multi-File */
+    .doc-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .doc-tab {
+      background: #f1f5f9; border: 1px solid var(--border); color: #334155;
+      padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .doc-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pdf-frame { width: 100%; height: 460px; border: 1px solid var(--border); border-radius: 12px; }
+    .md-viewer {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; max-height: 460px; overflow-y: auto; font-size: 0.92rem;
+    }
+    .md-viewer h1, .md-viewer h2, .md-viewer h3 { margin: 12px 0 6px; color: #0f172a; }
+    .md-viewer pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow-x: auto; margin: 10px 0; font-size: 0.82rem; }
+    .md-viewer code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    .md-viewer pre code { background: none; padding: 0; color: inherit; }
+
     .notice-box { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 12px 14px; border-radius: 10px; font-size: 0.83rem; margin-top: 16px; }
-    .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 100; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 100; }
     .toast.show { opacity: 1; }
-    footer { position: relative; z-index: 1; background: #0f172a; color: #cbd5e1; text-align: center; padding: 22px 20px; font-size: 0.84rem; margin-top: 40px; }
+
+    footer { position: relative; z-index: 1; background: #0f172a; color: #cbd5e1; text-align: center; padding: 24px 18px; font-size: 0.84rem; margin-top: 40px; }
   </style>
 </head>
 <body>
   <div class="watermark-layer"></div>
-  <header>
-    <div class="badge-top">PORTAL DOKUMENTASI PUBLIK • READ-ONLY</div>
-    <h1>Dokumentasi Aplikasi Google Apps Script</h1>
-    <p>Katalog resmi panduan penggunaan, alur kerja, dan dokumen PDF aplikasi. Seluruh materi bersifat hanya-baca dan dilindungi hak cipta.</p>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand"><span class="nav-dot"></span> PanDev Setda Kab. Semarang</div>
+      <span class="nav-badge">Dokumentasi Publik • Read-Only</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Portal Dokumentasi Aplikasi GAS</h1>
+    <p>Katalog resmi panduan penggunaan, arsitektur sistem, serta lampiran dokumen PDF &amp; Markdown untuk pembelajaran dan pengembangan bersama.</p>
     <div class="controls">
       <input type="text" id="searchInput" class="search-box" placeholder="Cari nama aplikasi, fitur, atau versi..." />
       <div class="filter-bar" id="filterBar"></div>
@@ -61,8 +141,8 @@
 
   <main>
     <div class="stats-bar">
-      <span id="countInfo">Memuat data dokumentasi...</span>
-      <span>Pemilik: <strong>Mr.P | Bagian Umum Setda Kab. Semarang</strong></span>
+      <span id="countInfo">Memuat katalog dokumentasi...</span>
+      <span>Dikelola oleh <strong>PanDev Setda Kab. Semarang</strong></span>
     </div>
     <div class="grid" id="appGrid"></div>
   </main>
@@ -73,15 +153,15 @@
       <div id="modalContent"></div>
     </div>
   </div>
-  <div class="toast" id="toast">Dokumen ini dilindungi hak cipta (hanya-baca).</div>
+  <div class="toast" id="toast">Dokumen ini dilindungi hak cipta PanDev Setda Kab. Semarang.</div>
 
   <footer>
-    <p><strong>&copy; 2026 Bagian Umum Setda Kabupaten Semarang.</strong> All Rights Reserved.</p>
+    <p><strong>&copy; 2026 PanDev Setda Kab. Semarang.</strong> All Rights Reserved.</p>
   </footer>
 
   <script>
     // TEMPEL URL WEB APP GAS ANDA DI SINI (akhiran /exec)
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbyXeVZgCcsXY7AfrVxEkdoWv-BX92-IaqmxooJoemXNmmuLwlj-wUoMmedemIMIpGct/exec";
+    const GAS_API_URL = "TEMPEL_URL_WEB_APP_GAS_ANDA_DI_SINI";
 
     let allApps = [];
     let activeCategory = "Semua";
@@ -90,7 +170,7 @@
       try {
         const res = await fetch(GAS_API_URL + "?action=public");
         const data = await res.json();
-        if (!data.ok) throw new Error("Gagal memuat data");
+        if (!data.ok) throw new Error();
         allApps = data.apps || [];
         renderFilters(data.categories || []);
         renderApps();
@@ -100,10 +180,9 @@
     }
 
     function renderFilters(categories) {
-      const bar = document.getElementById("filterBar");
       const list = [{ nama: "Semua" }, ...categories];
-      bar.innerHTML = list.map((c, idx) =>
-        `<button class="filter-btn ${idx === 0 ? "active" : ""}" data-cat="${c.nama}">${c.nama}</button>`
+      document.getElementById("filterBar").innerHTML = list.map((c, i) =>
+        `<button class="filter-btn ${i === 0 ? "active" : ""}" data-cat="${c.nama}">${c.nama}</button>`
       ).join("");
     }
 
@@ -123,20 +202,57 @@
             <p>${a.ringkasan}</p>
           </div>
           <div class="card-footer">
-            <span>Update: ${a.rilis}</span>
-            <button class="btn-open" onclick="openModal('${a.id}')">Baca Panduan</button>
+            <span>📎 ${(a.files || []).length} dokumen • ${a.rilis}</span>
+            <button class="btn-open" onclick="openModal('${a.id}')">Buka</button>
           </div>
         </article>
-      `).join("") || `<p style="color:#475569;">Belum ada dokumentasi pada kategori ini.</p>`;
+      `).join("") || `<p style="color:var(--muted);">Belum ada dokumentasi pada kategori ini.</p>`;
+    }
+
+    function renderMarkdownSimple(md) {
+      let html = md.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      html = html.replace(/```[\s\S]*?```/g, m => `<pre><code>${m.replace(/^```[^\n]*\n?|```$/g, "")}</code></pre>`);
+      html = html.replace(/^### (.*$)/gim, "<h3>$1</h3>")
+                 .replace(/^## (.*$)/gim, "<h2>$1</h2>")
+                 .replace(/^# (.*$)/gim, "<h1>$1</h1>")
+                 .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+                 .replace(/`([^`]+)`/g, "<code>$1</code>")
+                 .replace(/\n/g, "<br>");
+      return html;
+    }
+
+    async function showFileTab(appId, idx) {
+      const app = allApps.find(x => x.id === appId);
+      if (!app || !app.files || !app.files[idx]) return;
+      document.querySelectorAll(".doc-tab").forEach((b, i) => b.classList.toggle("active", i === idx));
+
+      const f = app.files[idx];
+      const box = document.getElementById("docViewerBox");
+      if (f.ext === "md" || f.ext === "txt") {
+        box.innerHTML = `<div class="md-viewer">Memuat isi dokumen ${f.name}...</div>`;
+        try {
+          const res = await fetch(`${GAS_API_URL}?action=readfile&id=${encodeURIComponent(f.id)}`);
+          const data = await res.json();
+          box.innerHTML = `<div class="md-viewer">${data.ok ? renderMarkdownSimple(data.content) : "Gagal memuat dokumen."}</div>`;
+        } catch (e) {
+          box.innerHTML = `<div class="md-viewer">Gagal memuat file teks.</div>`;
+        }
+      } else {
+        box.innerHTML = `<iframe class="pdf-frame" src="https://drive.google.com/file/d/${f.id}/preview" allow="autoplay"></iframe>`;
+      }
     }
 
     function openModal(id) {
       const a = allApps.find(x => x.id === id);
       if (!a) return;
-      const pdfSection = a.fileId ? `
+      const files = a.files || [];
+      const filesHtml = files.length ? `
         <div class="modal-section">
-          <h4>Dokumen Panduan Resmi (PDF Read-Only)</h4>
-          <iframe class="pdf-frame" src="https://drive.google.com/file/d/${a.fileId}/preview" allow="autoplay"></iframe>
+          <h4>Lampiran Dokumentasi (${files.length} File)</h4>
+          <div class="doc-tabs">
+            ${files.map((f, i) => `<button class="doc-tab ${i===0?"active":""}" onclick="showFileTab('${a.id}', ${i})">${f.name}</button>`).join("")}
+          </div>
+          <div id="docViewerBox"></div>
         </div>` : "";
 
       document.getElementById("modalContent").innerHTML = `
@@ -146,10 +262,11 @@
         <div class="modal-section"><h4>Alur Kerja Umum</h4><ul>${(a.alur||[]).map(i=>`<li>${i}</li>`).join("")}</ul></div>
         <div class="modal-section"><h4>Panduan Singkat Pengguna</h4><ul>${(a.panduan||[]).map(i=>`<li>${i}</li>`).join("")}</ul></div>
         <div class="modal-section"><h4>Changelog</h4><p style="font-size:0.9rem;">${a.changelog}</p></div>
-        ${pdfSection}
-        <div class="notice-box"><strong>Hak Cipta Dilindungi:</strong> Dokumen ini bersifat hanya-baca. Kode sumber dan kredensial sistem bersifat privat.</div>
+        ${filesHtml}
+        <div class="notice-box"><strong>Hak Cipta PanDev Setda Kab. Semarang:</strong> Dokumen bersifat hanya-baca untuk pembelajaran bersama.</div>
       `;
       document.getElementById("modalBackdrop").classList.add("open");
+      if (files.length) showFileTab(a.id, 0);
     }
 
     document.getElementById("modalClose").onclick = () => document.getElementById("modalBackdrop").classList.remove("open");
