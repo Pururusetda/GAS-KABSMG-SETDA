@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Dokumentasi Aplikasi GAS — Bagian Umum Setda</title>
+  <meta name="author" content="Pranata Komputer - Bagian Umum Setda Kabupaten Semarang" />
+  <meta name="copyright" content="Copyright 2026. All Rights Reserved." />
+  <meta name="description" content="Portal dokumentasi resmi aplikasi berbasis Google Apps Script (GAS)." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-user-select: none;
+      user-select: none;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Watermark latar non-intrusif */
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220'%3E%3Ctext x='20' y='120' fill='%230f172a' font-family='sans-serif' font-size='15' font-weight='700' transform='rotate(-24 180 110)'%3EDOKUMENTASI RESMI - HAK CIPTA DILINDUNGI%3C/text%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 40px 20px 36px;
+      text-align: center;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #cbd5e1;
+      max-width: 640px;
+      margin: 0 auto 22px;
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.95rem;
+      outline: none;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 30px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .version {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card h2 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-open {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-open:hover { background: #1e40af; }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Modal Detail Dokumentasi */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal h3 { font-size: 1.35rem; margin-bottom: 6px; }
+    .modal-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+    .modal-section { margin-bottom: 18px; }
+    .modal-section h4 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      border-left: 3px solid var(--primary);
+      padding-left: 8px;
+    }
+    .modal-section ul { padding-left: 20px; font-size: 0.92rem; color: var(--text); }
+    .modal-section li { margin-bottom: 4px; }
+
+    .notice-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      margin-top: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 22px 20px;
+      font-size: 0.84rem;
+      margin-top: 40px;
+    }
+    footer strong { color: #ffffff; }
+  </style>
+</head>
+<body>
+
+  <div class="watermark-layer" aria-hidden="true"></div>
+
+  <header>
+    <div class="badge-top">PORTAL DOKUMENTASI PUBLIK • READ-ONLY</div>
+    <h1>Dokumentasi Aplikasi Google Apps Script</h1>
+    <p>Katalog resmi panduan penggunaan, arsitektur umum, dan riwayat rilis aplikasi. Seluruh materi bersifat hanya-baca dan dilindungi hak cipta.</p>
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Cari nama aplikasi, fitur, atau versi..." />
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-cat="Semua">Semua</button>
+        <button class="filter-btn" data-cat="Keuangan">Keuangan</button>
+        <button class="filter-btn" data-cat="Persuratan">Persuratan</button>
+        <button class="filter-btn" data-cat="Utilitas">Utilitas</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="stats-bar">
+      <span id="countInfo">Menampilkan 0 aplikasi</span>
+      <span>Pemilik: <strong>Nama Anda / Unit Kerja</strong></span>
+    </div>
+    <div class="grid" id="appGrid"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Dokumen ini dilindungi hak cipta (hanya-baca).</div>
+
+  <footer>
+    <p><strong>&copy; 2026 Nama Anda — Bagian Umum Setda Kabupaten Semarang.</strong> All Rights Reserved.</p>
+    <p>Dilarang menyalin, memodifikasi, atau mengklaim dokumentasi ini tanpa izin tertulis dari pengembang resmi.</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATA APLIKASI — Cukup tambah atau edit objek di array APPS ini
+    // =========================================================================
+    const APPS = [
+      {
+        id: "si-panjer",
+        nama: "SI-PANJER SUPER 2027",
+        kategori: "Keuangan",
+        versi: "v3.9",
+        rilis: "Desember 2026",
+        ringkasan: "Sistem terpadu pengelolaan anggaran perjalanan dinas, kepatuhan audit, serta modul SPPD dan notulen berbasis AI.",
+        alur: [
+          "Operator unit menginput usulan anggaran dan data perjalanan dinas.",
+          "Sistem memvalidasi kelengkapan data sesuai standar kepatuhan audit.",
+          "Dokumen pertanggungjawaban dan ringkasan notulen diproses otomatis ke arsip Google Drive."
+        ],
+        panduan: [
+          "Pastikan akun Google Workspace sudah mendapat hak akses unit kerja.",
+          "Gunakan menu Input Usulan untuk membuat pengajuan baru.",
+          "Cek tab Status Verifikasi sebelum mencetak berkas pertanggungjawaban."
+        ],
+        changelog: "v3.9: Optimasi struktur sheet per unit, pembaruan antarmuka Glass Pro, dan integrasi modul Notulen AI."
+      },
+      {
+        id: "si-sppd",
+        nama: "SI-SPPD & Notulen AI",
+        kategori: "Persuratan",
+        versi: "v2.4",
+        rilis: "November 2026",
+        ringkasan: "Aplikasi pengajuan Surat Perintah Perjalanan Dinas (SPPD GU) beserta penyusunan notulen rapat otomatis.",
+        alur: [
+          "Pemohon mengisi formulir rencana perjalanan dinas.",
+          "Sistem menghasilkan draf dokumen SPPD siap tanda tangan.",
+          "Catatan hasil kegiatan dirangkum menjadi notulen terstruktur."
+        ],
+        panduan: [
+          "Siapkan nomor surat tugas dan jadwal kegiatan sebelum mengisi formulir.",
+          "Unggah bukti pendukung berformat PDF/gambar pada kolom lampiran."
+        ],
+        changelog: "v2.4: Perbaikan alur persetujuan SPPD (GU) dan perapian format ekspor PDF."
+      },
+      {
+        id: "si-surdin",
+        nama: "SI-SURDIN Pro",
+        kategori: "Persuratan",
+        versi: "v1.8",
+        rilis: "Oktober 2026",
+        ringkasan: "Manajemen surat dinas dengan sinkronisasi Google Sheets dan pengarsipan ganda ke Google Drive.",
+        alur: [
+          "Surat masuk/keluar dicatat melalui antarmuka web.",
+          "File lampiran otomatis diarsipkan ke folder Drive terstruktur.",
+          "Rekapitulasi indeks surat tersinkronisasi real-time di spreadsheet."
+        ],
+        panduan: [
+          "Gunakan fitur pencarian cepat berdasarkan nomor surat atau perihal.",
+          "Pastikan penamaan file lampiran tidak mengandung karakter khusus."
+        ],
+        changelog: "v1.8: Penambahan pembacaan surat otomatis dan sinkronisasi multi-arah."
+      }
+    ];
+
+    const appGrid = document.getElementById("appGrid");
+    const countInfo = document.getElementById("countInfo");
+    const searchInput = document.getElementById("searchInput");
+    const filterBar = document.getElementById("filterBar");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalContent = document.getElementById("modalContent");
+    const modalClose = document.getElementById("modalClose");
+    const toast = document.getElementById("toast");
+
+    let activeCategory = "Semua";
+
+    function renderApps() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const filtered = APPS.filter(app => {
+        const matchCat = activeCategory === "Semua" || app.kategori === activeCategory;
+        const matchText =
+          app.nama.toLowerCase().includes(keyword) ||
+          app.ringkasan.toLowerCase().includes(keyword) ||
+          app.versi.toLowerCase().includes(keyword);
+        return matchCat && matchText;
+      });
+
+      countInfo.textContent = `Menampilkan ${filtered.length} dari ${APPS.length} aplikasi`;
+
+      if (filtered.length === 0) {
+        appGrid.innerHTML = `<div class="empty-state">Tidak ada dokumentasi aplikasi yang cocok dengan pencarian Anda.</div>`;
+        return;
+      }
+
+      appGrid.innerHTML = filtered.map(app => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">${app.kategori}</span>
+              <span class="version">${app.versi}</span>
+            </div>
+            <h2>${app.nama}</h2>
+            <p>${app.ringkasan}</p>
+          </div>
+          <div class="card-footer">
+            <span>Update: ${app.rilis}</span>
+            <button class="btn-open" onclick="openModal('${app.id}')">Baca Panduan</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openModal(id) {
+      const app = APPS.find(item => item.id === id);
+      if (!app) return;
+
+      modalContent.innerHTML = `
+        <h3>${app.nama}</h3>
+        <div class="modal-meta">Kategori: <strong>${app.kategori}</strong> • Versi: <strong>${app.versi}</strong> • Rilis: ${app.rilis}</div>
+        <div class="modal-section">
+          <h4>Ringkasan Sistem</h4>
+          <p style="font-size:0.92rem;">${app.ringkasan}</p>
+        </div>
+        <div class="modal-section">
+          <h4>Alur Kerja Umum</h4>
+          <ul>${app.alur.map(item => `<li>${item}</li>`).join("")}</ul>
+        </div>
+        <div class="modal-section">
+          <h4>Panduan Singkat Pengguna</h4>
+          <ul>${app.panduan.map(item => `<li>${item}</li>`).join("")}</ul>
+        </div>
+        <div class="modal-section">
+          <h4>Catatan Versi (Changelog)</h4>
+          <p style="font-size:0.9rem;">${app.changelog}</p>
+        </div>
+        <div class="notice-box">
+          <strong>Pemberitahuan Hak Cipta:</strong> Dokumentasi ini merupakan karya resmi pengembang. Kode sumber, ID Spreadsheet, dan kredensial sistem bersifat privat dan tidak dipublikasikan.
+        </div>
+      `;
+      modalBackdrop.classList.add("open");
+    }
+
+    modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    searchInput.addEventListener("input", renderApps);
+    filterBar.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("filter-btn")) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      activeCategory = e.target.dataset.cat;
+      renderApps();
+    });
+
+    // Proteksi dasar klik kanan & shortcut salin/simpan
+    function showToast() {
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    document.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      showToast();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p"].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+        showToast();
+      }
+    });
+
+    renderApps();
+  </script>
+</body>
+</html>
